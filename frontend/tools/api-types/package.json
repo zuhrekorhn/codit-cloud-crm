@@ -1,0 +1,12 @@
+{
+  "name": "api-types",
+  "private": true,
+  "description": "openapi-typescript yalnızca TypeScript 5 ile çalışıyor, proje TypeScript 7 kullanıyor. İkisi çakışmasın diye üretici ayrı pakette.",
+  "scripts": {
+    "generate": "openapi-typescript ../../openapi.json -o ../../src/api-types.ts --root-types --root-types-no-schema-prefix"
+  },
+  "devDependencies": {
+    "openapi-typescript": "7.13.0",
+    "typescript": "^5.9.3"
+  }
+}

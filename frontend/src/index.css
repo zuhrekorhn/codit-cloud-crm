@@ -1,0 +1,36 @@
+@import "tailwindcss";
+@import "@fontsource/ibm-plex-sans/latin-400.css";
+@import "@fontsource/ibm-plex-sans/latin-ext-400.css";
+@import "@fontsource/ibm-plex-sans/latin-500.css";
+@import "@fontsource/ibm-plex-sans/latin-ext-500.css";
+@import "@fontsource/ibm-plex-sans/latin-600.css";
+@import "@fontsource/ibm-plex-sans/latin-ext-600.css";
+
+/* Renkler docs/tasarim/TASARIM.md ile aynı. */
+@theme {
+  --font-sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --color-ink: #16181d;
+  --color-ink-2: #5c6470;
+  --color-line: #e3e6ea;
+  --color-line-2: #8c95a1;
+  --color-line-3: #c5cbd2;
+  --color-sunk: #f5f6f8;
+  --color-bar: #12100b;
+  --color-blue: #0068b8;
+  --color-blue-bright: #0093f3; /* yalnızca üst menüde seçili sayfa */
+  --color-blue-dark: #00528f;
+  --color-red: #b3261e;
+}
+
+@layer base {
+  body {
+    @apply bg-white text-sm text-ink;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 1px;
+  }
+}

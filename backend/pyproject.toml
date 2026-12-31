@@ -1,0 +1,72 @@
+[project]
+name = "codit-cloud-crm"
+version = "0.0.0"
+description = "Codit Cloud CRM backend"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "argon2-cffi>=25.1", # parola özeti
+    "cryptography>=46", # telefon kodu anahtarlarını şifreler
+    "django>=5.2,<5.3", # LTS
+    "django-allauth[mfa]>=65.23",
+    "django-environ>=0.12", # ayarları .env dosyasından okur
+    "django-ninja>=1.8",
+    "procrastinate[django]>=3.12", # arka plan işleri (ADR 0004)
+    "psycopg[binary]>=3.3",
+    "pyvmomi>=9.1.2", # vCenter'ı okur (ADR 0007)
+]
+
+[dependency-groups]
+dev = [
+    "django-stubs[compatible-mypy]>=5.2,<5.3",
+    "import-linter>=2.18",
+    "mypy",
+    "pip-audit>=2.10",
+    "pytest-django>=4.14",
+    "ruff>=0.17",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "N", "UP", "B", "S", "SIM", "T20", "DTZ", "C4", "PT", "DJ", "RUF"]
+allowed-confusables = ["ı"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]
+"**/migrations/**" = ["E501", "RUF012"]
+
+[tool.mypy]
+strict = true
+plugins = ["mypy_django_plugin.main"]
+exclude = ["migrations/"]
+
+[[tool.mypy.overrides]]
+module = ["allauth.*", "environ.*"]
+ignore_missing_imports = true
+
+# pyVmomi türlerini tam yazmamış. Uygulamada onu yalnızca vcenter.client kullanır.
+[[tool.mypy.overrides]]
+module = ["vcenter.client", "tests.vcsim", "tests.test_vcsim"]
+disallow_untyped_calls = false
+
+[tool.django-stubs]
+django_settings_module = "config.settings"
+
+# Modül sınırı (ADR 0001): alttaki modül üsttekini tanımaz.
+[tool.importlinter]
+root_packages = ["config", "vcenter", "customers", "accounts"]
+
+[[tool.importlinter.contracts]]
+name = "Modül katmanları"
+type = "layers"
+layers = ["config", "vcenter", "customers", "accounts"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+addopts = "-ra --strict-markers"
+testpaths = ["tests"]

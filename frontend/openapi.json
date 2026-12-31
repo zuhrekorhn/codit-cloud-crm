@@ -1,0 +1,1543 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Codit Cloud CRM",
+    "version": "1",
+    "description": ""
+  },
+  "paths": {
+    "/api/health": {
+      "get": {
+        "operationId": "config_api_health",
+        "summary": "Health",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/session": {
+      "get": {
+        "operationId": "accounts_api_session",
+        "summary": "Session",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionOut"
+                }
+              }
+            }
+          }
+        },
+        "description": "Arayüz açılışta hangi ekranı göstereceğini buradan öğrenir. CSRF çerezini de verir.",
+        "tags": [
+          "accounts"
+        ]
+      }
+    },
+    "/api/me": {
+      "get": {
+        "operationId": "accounts_api_me",
+        "summary": "Me",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "accounts"
+        ],
+        "security": [
+          {
+            "MfaSession": []
+          }
+        ]
+      }
+    },
+    "/api/customers": {
+      "get": {
+        "operationId": "customers_api_list_customers",
+        "summary": "List Customers",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CustomerRow"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "customers"
+        ],
+        "security": [
+          {
+            "MfaSession": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "customers_api_create_customer",
+        "summary": "Create Customer",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomerOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "customers"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CustomerCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "AdminSession": []
+          }
+        ]
+      }
+    },
+    "/api/customers/import/template": {
+      "get": {
+        "operationId": "customers_api_import_template",
+        "summary": "Import Template",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "customers"
+        ],
+        "security": [
+          {
+            "AdminSession": []
+          }
+        ]
+      }
+    },
+    "/api/customers/import": {
+      "post": {
+        "operationId": "customers_api_import_customers",
+        "summary": "Import Customers",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportErrors"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "customers"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "properties": {
+                  "file": {
+                    "format": "binary",
+                    "title": "File",
+                    "type": "string"
+                  },
+                  "dry_run": {
+                    "title": "Dry Run",
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "file",
+                  "dry_run"
+                ],
+                "title": "MultiPartBodyParams",
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "AdminSession": []
+          }
+        ]
+      }
+    },
+    "/api/customers/{customer_id}": {
+      "get": {
+        "operationId": "customers_api_get_customer",
+        "summary": "Get Customer",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "customer_id",
+            "schema": {
+              "title": "Customer Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomerOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "customers"
+        ],
+        "security": [
+          {
+            "MfaSession": []
+          }
+        ]
+      },
+      "put": {
+        "operationId": "customers_api_update_customer",
+        "summary": "Update Customer",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "customer_id",
+            "schema": {
+              "title": "Customer Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomerOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "customers"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CustomerIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "AdminSession": []
+          }
+        ]
+      }
+    },
+    "/api/customers/{customer_id}/contacts": {
+      "post": {
+        "operationId": "customers_api_add_contact",
+        "summary": "Add Contact",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "customer_id",
+            "schema": {
+              "title": "Customer Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomerOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "customers"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContactIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "AdminSession": []
+          }
+        ]
+      }
+    },
+    "/api/customers/{customer_id}/contacts/{contact_id}": {
+      "put": {
+        "operationId": "customers_api_update_contact",
+        "summary": "Update Contact",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "customer_id",
+            "schema": {
+              "title": "Customer Id",
+              "type": "integer"
+            },
+            "required": true
+          },
+          {
+            "in": "path",
+            "name": "contact_id",
+            "schema": {
+              "title": "Contact Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomerOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "customers"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContactIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "AdminSession": []
+          }
+        ]
+      }
+    },
+    "/api/team": {
+      "get": {
+        "operationId": "customers_api_team",
+        "summary": "Team",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TeamMember"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "customers"
+        ],
+        "security": [
+          {
+            "AdminSession": []
+          }
+        ]
+      }
+    },
+    "/api/team/{user_id}/customers": {
+      "put": {
+        "operationId": "customers_api_assign_customers",
+        "summary": "Assign Customers",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "user_id",
+            "schema": {
+              "title": "User Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeamMember"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "customers"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssignmentIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "AdminSession": []
+          }
+        ]
+      }
+    },
+    "/api/vcenter/state": {
+      "get": {
+        "operationId": "vcenter_api_sync_state",
+        "summary": "Sync State",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SyncState"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "vcenter"
+        ],
+        "security": [
+          {
+            "MfaSession": []
+          }
+        ]
+      }
+    },
+    "/api/vcenter/sync": {
+      "post": {
+        "operationId": "vcenter_api_sync_now",
+        "summary": "Sync Now",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SyncState"
+                }
+              }
+            }
+          }
+        },
+        "description": "Okumayı sıraya koyar. vCenter'a API değil, eşitleme worker'ı bağlanır.",
+        "tags": [
+          "vcenter"
+        ],
+        "security": [
+          {
+            "MfaSession": []
+          }
+        ]
+      }
+    },
+    "/api/customers/{customer_id}/machines": {
+      "get": {
+        "operationId": "vcenter_api_customer_machines",
+        "summary": "Customer Machines",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "customer_id",
+            "schema": {
+              "title": "Customer Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Machine"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "vcenter"
+        ],
+        "security": [
+          {
+            "MfaSession": []
+          }
+        ]
+      }
+    },
+    "/api/vcenter/folders": {
+      "get": {
+        "operationId": "vcenter_api_list_folders",
+        "summary": "List Folders",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FolderList"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "vcenter"
+        ],
+        "security": [
+          {
+            "AdminSession": []
+          }
+        ]
+      }
+    },
+    "/api/vcenter/folders/{folder_id}": {
+      "put": {
+        "operationId": "vcenter_api_match_folder",
+        "summary": "Match Folder",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "folder_id",
+            "schema": {
+              "title": "Folder Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FolderList"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "vcenter"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FolderMatch"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "AdminSession": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "SessionOut": {
+        "properties": {
+          "state": {
+            "enum": [
+              "anonymous",
+              "mfa_setup",
+              "ready"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "user": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UserOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "state",
+          "user"
+        ],
+        "title": "SessionOut",
+        "type": "object"
+      },
+      "UserOut": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "full_name": {
+            "title": "Full Name",
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "admin",
+              "technician"
+            ],
+            "title": "Role",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "email",
+          "full_name",
+          "role"
+        ],
+        "title": "UserOut",
+        "type": "object"
+      },
+      "CustomerRow": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/Status"
+          },
+          "support_level": {
+            "$ref": "#/components/schemas/SupportLevel"
+          },
+          "contract_end": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contract End"
+          },
+          "contacts": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Contacts",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "status",
+          "support_level",
+          "contract_end",
+          "contacts"
+        ],
+        "title": "CustomerRow",
+        "type": "object"
+      },
+      "Status": {
+        "enum": [
+          "active",
+          "trial",
+          "suspended",
+          "left"
+        ],
+        "title": "Status",
+        "type": "string"
+      },
+      "SupportLevel": {
+        "enum": [
+          "business_hours",
+          "always"
+        ],
+        "title": "SupportLevel",
+        "type": "string"
+      },
+      "Backup": {
+        "enum": [
+          "none",
+          "daily",
+          "weekly"
+        ],
+        "title": "Backup",
+        "type": "string"
+      },
+      "ContactOut": {
+        "properties": {
+          "full_name": {
+            "title": "Full Name",
+            "type": "string"
+          },
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "job_title": {
+            "title": "Job Title",
+            "type": "string"
+          },
+          "phone": {
+            "title": "Phone",
+            "type": "string"
+          },
+          "can_approve_access": {
+            "title": "Can Approve Access",
+            "type": "boolean"
+          },
+          "is_active": {
+            "title": "Is Active",
+            "type": "boolean"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "full_name",
+          "email",
+          "job_title",
+          "phone",
+          "can_approve_access",
+          "is_active",
+          "id"
+        ],
+        "title": "ContactOut",
+        "type": "object"
+      },
+      "CustomerOut": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "legal_name": {
+            "title": "Legal Name",
+            "type": "string"
+          },
+          "tax_office": {
+            "title": "Tax Office",
+            "type": "string"
+          },
+          "phone": {
+            "title": "Phone",
+            "type": "string"
+          },
+          "address": {
+            "title": "Address",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/Status"
+          },
+          "support_level": {
+            "$ref": "#/components/schemas/SupportLevel"
+          },
+          "backup": {
+            "$ref": "#/components/schemas/Backup"
+          },
+          "contract_start": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contract Start"
+          },
+          "contract_end": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contract End"
+          },
+          "notes": {
+            "title": "Notes",
+            "type": "string"
+          },
+          "domains": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Domains",
+            "type": "array"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "contacts": {
+            "items": {
+              "$ref": "#/components/schemas/ContactOut"
+            },
+            "title": "Contacts",
+            "type": "array"
+          },
+          "tax_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tax Number"
+          },
+          "assigned_to": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assigned To"
+          }
+        },
+        "required": [
+          "name",
+          "legal_name",
+          "tax_office",
+          "phone",
+          "address",
+          "status",
+          "support_level",
+          "backup",
+          "contract_start",
+          "contract_end",
+          "notes",
+          "domains",
+          "id",
+          "contacts",
+          "tax_number",
+          "assigned_to"
+        ],
+        "title": "CustomerOut",
+        "type": "object"
+      },
+      "ContactIn": {
+        "properties": {
+          "full_name": {
+            "title": "Full Name",
+            "type": "string"
+          },
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "job_title": {
+            "title": "Job Title",
+            "type": "string"
+          },
+          "phone": {
+            "title": "Phone",
+            "type": "string"
+          },
+          "can_approve_access": {
+            "title": "Can Approve Access",
+            "type": "boolean"
+          },
+          "is_active": {
+            "title": "Is Active",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "full_name",
+          "email",
+          "job_title",
+          "phone",
+          "can_approve_access",
+          "is_active"
+        ],
+        "title": "ContactIn",
+        "type": "object"
+      },
+      "CustomerCreate": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "legal_name": {
+            "title": "Legal Name",
+            "type": "string"
+          },
+          "tax_office": {
+            "title": "Tax Office",
+            "type": "string"
+          },
+          "phone": {
+            "title": "Phone",
+            "type": "string"
+          },
+          "address": {
+            "title": "Address",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/Status"
+          },
+          "support_level": {
+            "$ref": "#/components/schemas/SupportLevel"
+          },
+          "backup": {
+            "$ref": "#/components/schemas/Backup"
+          },
+          "contract_start": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contract Start"
+          },
+          "contract_end": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contract End"
+          },
+          "notes": {
+            "title": "Notes",
+            "type": "string"
+          },
+          "domains": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Domains",
+            "type": "array"
+          },
+          "tax_number": {
+            "title": "Tax Number",
+            "type": "string"
+          },
+          "contacts": {
+            "items": {
+              "$ref": "#/components/schemas/ContactIn"
+            },
+            "title": "Contacts",
+            "type": "array"
+          }
+        },
+        "required": [
+          "name",
+          "legal_name",
+          "tax_office",
+          "phone",
+          "address",
+          "status",
+          "support_level",
+          "backup",
+          "contract_start",
+          "contract_end",
+          "notes",
+          "domains",
+          "tax_number",
+          "contacts"
+        ],
+        "title": "CustomerCreate",
+        "type": "object"
+      },
+      "ImportResult": {
+        "properties": {
+          "customers": {
+            "title": "Customers",
+            "type": "integer"
+          },
+          "contacts": {
+            "title": "Contacts",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "customers",
+          "contacts"
+        ],
+        "title": "ImportResult",
+        "type": "object"
+      },
+      "ImportErrors": {
+        "properties": {
+          "errors": {
+            "items": {
+              "$ref": "#/components/schemas/ImportProblem"
+            },
+            "title": "Errors",
+            "type": "array"
+          }
+        },
+        "required": [
+          "errors"
+        ],
+        "title": "ImportErrors",
+        "type": "object"
+      },
+      "ImportProblem": {
+        "properties": {
+          "line": {
+            "title": "Line",
+            "type": "integer"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "line",
+          "message"
+        ],
+        "title": "ImportProblem",
+        "type": "object"
+      },
+      "CustomerIn": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "legal_name": {
+            "title": "Legal Name",
+            "type": "string"
+          },
+          "tax_office": {
+            "title": "Tax Office",
+            "type": "string"
+          },
+          "phone": {
+            "title": "Phone",
+            "type": "string"
+          },
+          "address": {
+            "title": "Address",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/Status"
+          },
+          "support_level": {
+            "$ref": "#/components/schemas/SupportLevel"
+          },
+          "backup": {
+            "$ref": "#/components/schemas/Backup"
+          },
+          "contract_start": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contract Start"
+          },
+          "contract_end": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contract End"
+          },
+          "notes": {
+            "title": "Notes",
+            "type": "string"
+          },
+          "domains": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Domains",
+            "type": "array"
+          },
+          "tax_number": {
+            "title": "Tax Number",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "legal_name",
+          "tax_office",
+          "phone",
+          "address",
+          "status",
+          "support_level",
+          "backup",
+          "contract_start",
+          "contract_end",
+          "notes",
+          "domains",
+          "tax_number"
+        ],
+        "title": "CustomerIn",
+        "type": "object"
+      },
+      "Role": {
+        "enum": [
+          "admin",
+          "technician"
+        ],
+        "title": "Role",
+        "type": "string"
+      },
+      "TeamMember": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "full_name": {
+            "title": "Full Name",
+            "type": "string"
+          },
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "role": {
+            "$ref": "#/components/schemas/Role"
+          },
+          "customer_ids": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Customer Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "full_name",
+          "email",
+          "role",
+          "customer_ids"
+        ],
+        "title": "TeamMember",
+        "type": "object"
+      },
+      "AssignmentIn": {
+        "properties": {
+          "customer_ids": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Customer Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "customer_ids"
+        ],
+        "title": "AssignmentIn",
+        "type": "object"
+      },
+      "SyncState": {
+        "properties": {
+          "last_read_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Read At"
+          },
+          "reading": {
+            "title": "Reading",
+            "type": "boolean"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          }
+        },
+        "required": [
+          "last_read_at",
+          "reading",
+          "error"
+        ],
+        "title": "SyncState",
+        "type": "object"
+      },
+      "Machine": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "is_on": {
+            "title": "Is On",
+            "type": "boolean"
+          },
+          "cpu": {
+            "title": "Cpu",
+            "type": "integer"
+          },
+          "memory_mb": {
+            "title": "Memory Mb",
+            "type": "integer"
+          },
+          "disk_gb": {
+            "title": "Disk Gb",
+            "type": "integer"
+          },
+          "seen_ips": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Seen Ips",
+            "type": "array"
+          },
+          "missing_since": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Missing Since"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "is_on",
+          "cpu",
+          "memory_mb",
+          "disk_gb",
+          "seen_ips",
+          "missing_since"
+        ],
+        "title": "Machine",
+        "type": "object"
+      },
+      "FolderList": {
+        "properties": {
+          "folders": {
+            "items": {
+              "$ref": "#/components/schemas/FolderRow"
+            },
+            "title": "Folders",
+            "type": "array"
+          },
+          "loose_machines": {
+            "items": {
+              "$ref": "#/components/schemas/LooseMachine"
+            },
+            "title": "Loose Machines",
+            "type": "array"
+          }
+        },
+        "required": [
+          "folders",
+          "loose_machines"
+        ],
+        "title": "FolderList",
+        "type": "object"
+      },
+      "FolderRow": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "path": {
+            "title": "Path",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "machines": {
+            "title": "Machines",
+            "type": "integer"
+          },
+          "customer_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Customer Id"
+          },
+          "inherited_customer_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Inherited Customer Id"
+          },
+          "suggested_customer_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Suggested Customer Id"
+          }
+        },
+        "required": [
+          "id",
+          "path",
+          "name",
+          "machines",
+          "customer_id",
+          "inherited_customer_id",
+          "suggested_customer_id"
+        ],
+        "title": "FolderRow",
+        "type": "object"
+      },
+      "LooseMachine": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "folder": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Folder"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "folder"
+        ],
+        "title": "LooseMachine",
+        "type": "object"
+      },
+      "FolderMatch": {
+        "properties": {
+          "customer_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Customer Id"
+          }
+        },
+        "required": [
+          "customer_id"
+        ],
+        "title": "FolderMatch",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "MfaSession": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "crm_session"
+      },
+      "AdminSession": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "crm_session"
+      }
+    }
+  },
+  "servers": []
+}

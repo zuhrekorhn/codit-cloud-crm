@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codit Cloud CRM ekran taslağı</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16181D;--ink-2:#5C6470;--line:#E3E6EA;--line-2:#8C95A1;--bg:#fff;--sunk:#F5F6F8;--bar:#12100B;--blue:#0068B8;--blue-d:#00528F;--blue-s:#E8F3FC;--red:#B3261E;--red-s:#FDECEA;--note:#FFF8E1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "IBM Plex Sans","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,p,dl,dd{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.mut{color:var(--ink-2)}
+
+.bar{position:sticky;top:0;z-index:5;background:var(--bar);color:#fff;height:54px;display:flex;align-items:center;gap:26px;padding:0 24px}
+.bar :focus-visible{outline-color:#fff}
+.logo{color:#fff;font-size:18px;font-weight:600;display:flex;align-items:center}
+.logo:hover{text-decoration:none}
+.logo img{height:26px;display:block}
+.bar nav{display:flex;height:100%}
+.bar nav a{color:#C9CBD0;padding:0 13px;display:flex;align-items:center;gap:7px;border-bottom:3px solid transparent;border-top:3px solid transparent;white-space:nowrap}
+.bar nav a:hover{color:#fff;text-decoration:none}
+.bar nav a[aria-current]{color:#fff;font-weight:500;border-bottom-color:#0093F3}
+.bar nav b{font-weight:500;color:#fff;background:#A62F27;border-radius:3px;padding:0 6px;font-size:12px}
+.find{margin-left:auto;position:relative;width:290px}
+.find input{width:100%;height:34px;border:1px solid #57544C;border-radius:4px;background:#25221B;color:#fff;padding:0 11px}
+.find input::placeholder{color:#B4B1A9}
+.hits{position:absolute;top:39px;right:0;width:360px;max-width:92vw;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:4px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.hits a{display:flex;justify-content:space-between;gap:14px;padding:9px 13px;color:var(--ink)}
+.hits a:hover,.hits a:focus{background:var(--sunk);text-decoration:none}
+.hits p{padding:12px 13px}
+.bar select{height:34px;background:var(--bar);color:#fff;border:1px solid #57544C;border-radius:4px;padding:0 6px}
+.bar option{color:#111;background:#fff}
+
+main{max-width:1320px;margin:0 auto;padding:24px 24px 60px}
+.head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+h1{font-size:20px;font-weight:600;line-height:1.3;margin-right:auto}
+h2{font-size:15px;font-weight:600}
+.crumb{margin-bottom:6px}
+.btn{height:34px;border:1px solid #C5CBD2;background:#fff;border-radius:4px;padding:0 13px;font-weight:500;white-space:nowrap}
+.btn:hover{background:var(--sunk)}
+.btn.p{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.p:hover{background:var(--blue-d)}
+.lk{border:0;background:none;padding:0;color:var(--blue)}
+.lk:hover{text-decoration:underline}
+.in{height:34px;border:1px solid var(--line-2);border-radius:4px;background:#fff;padding:0 10px}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.tools .in[type=search]{width:250px}
+.tools .r{margin-left:auto;display:flex;gap:10px}
+.tabs{display:flex;gap:22px;border-bottom:1px solid var(--line);margin-bottom:14px;overflow-x:auto}
+.tabs button{border:0;background:none;padding:8px 0 9px;border-bottom:2px solid transparent;color:var(--ink-2);white-space:nowrap}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-pressed=true]{color:var(--ink);font-weight:600;border-color:var(--blue)}
+.sw{display:flex;border:1px solid #C5CBD2;border-radius:4px;overflow:hidden}
+.sw button{border:0;background:#fff;height:32px;padding:0 13px}
+.sw button+button{border-left:1px solid #C5CBD2}
+.sw button[aria-pressed=true]{background:var(--blue-s);color:var(--blue-d);font-weight:600}
+
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-weight:500;color:var(--ink-2);background:var(--sunk);border-block:1px solid var(--line);padding:0 12px;height:36px;white-space:nowrap}
+th button{border:0;background:none;padding:0;color:inherit;font-weight:500}
+th button:hover{color:var(--ink)}
+td{border-bottom:1px solid var(--line);padding:9px 12px}
+tbody tr:hover{background:#FAFBFC}
+.num{text-align:right}
+.none{padding:36px 12px;text-align:center;color:var(--ink-2)}
+.s-b{color:var(--red);font-weight:500}.s-m,.s-c{color:var(--ink-2)}
+
+.sum{display:flex;border:1px solid var(--line);border-radius:4px;margin-bottom:28px;flex-wrap:wrap}
+.sum a{flex:1 1 170px;padding:13px 18px;color:var(--ink);border-right:1px solid var(--line)}
+.sum a:last-child{border:0}
+.sum a:hover{background:var(--sunk);text-decoration:none}
+.sum strong{display:block;font-size:22px;font-weight:600;line-height:1.3}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 9px}
+.blk{margin-bottom:30px}
+
+.tk{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:36px;align-items:start}
+.mail{border-top:1px solid var(--line);padding:15px 0 17px}
+.mail .by{display:flex;justify-content:space-between;gap:12px;margin-bottom:5px}
+.mail p{white-space:pre-line;overflow-wrap:anywhere;font-size:15px;max-width:72ch}
+.mail.n{background:var(--note);padding-inline:14px}
+.alert{background:var(--red-s);color:#7D1610;padding:11px 14px;border-radius:4px;margin-bottom:14px}
+.rep{border:1px solid var(--line-2);border-radius:4px;margin-top:6px}
+.rep textarea{display:block;width:100%;min-height:112px;border:0;padding:12px 14px;resize:vertical;border-radius:4px;font-size:15px}
+.rep div{display:flex;gap:10px;align-items:center;padding:9px 12px;border-top:1px solid var(--line);flex-wrap:wrap}
+.rep .mut{margin-right:auto;overflow-wrap:anywhere}
+.info{border:1px solid var(--line);border-radius:4px;padding:16px}
+.info label{display:block;color:var(--ink-2);margin-bottom:12px}
+.info select{display:block;width:100%;margin-top:3px;color:var(--ink)}
+.info h2{margin:18px 0 6px;padding-top:16px;border-top:1px solid var(--line)}
+.info .m{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+
+.map{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;max-width:820px}
+.map button{height:36px;border:1px solid #CDD3DA;background:#fff;border-radius:3px;padding:0;color:var(--ink-2)}
+.map button:hover{border-color:var(--ink)}
+.map .d{background:var(--blue);border-color:var(--blue);color:#fff}
+.map .a{background:#DFE3E8;color:var(--ink)}
+.map .off{opacity:.28}
+.leg{display:flex;gap:18px;margin-top:12px}
+.leg i{display:inline-block;width:13px;height:13px;border:1px solid #CDD3DA;border-radius:2px;margin-right:6px;vertical-align:-2px}
+.leg .d{background:var(--blue)}.leg .a{background:#DFE3E8}
+
+.bar nav,.tabs{scrollbar-width:none}
+dialog{border:0;border-radius:6px;padding:22px;width:420px;max-width:94vw;box-shadow:0 16px 50px rgba(0,0,0,.3);color:var(--ink)}
+dialog.w{width:720px}
+dialog fieldset{border:0;padding:0;margin:0 0 8px;display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+dialog legend{font-weight:600;padding:8px 0;font-size:15px}
+dialog .full{grid-column:1/-1}
+dialog textarea.in{height:62px;padding:7px 10px;resize:vertical}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 48px}
+.kv h2{margin-bottom:6px}
+.kv dl div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
+.kv dt{color:var(--ink-2)}.kv dd{overflow-wrap:anywhere}
+dialog::backdrop{background:rgba(18,16,11,.45)}
+dialog h2{font-size:17px;margin-bottom:14px}
+dialog label{display:block;margin-bottom:12px}
+dialog label .in{display:block;width:100%;margin-top:4px}
+dialog .ck{display:flex;gap:9px;align-items:center;margin:0;padding:5px 0}
+dialog .ck input{width:17px;height:17px;accent-color:var(--blue)}
+dialog .list{max-height:230px;overflow:auto;border:1px solid var(--line);border-radius:4px;padding:5px 12px;margin:4px 0 12px}
+dialog footer{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:4px;visibility:hidden}
+#toast.on{visibility:visible}
+
+@media(max-width:1000px){.tk{grid-template-columns:minmax(0,1fr)}.bar{height:auto;flex-wrap:wrap;gap:8px 14px;padding:10px 16px 0}.bar nav{order:9;width:100%;height:42px;overflow-x:auto}.bar nav a{padding:0 10px}.find{flex:1;width:auto;min-width:120px}main{padding:18px 16px 50px}}
+@media(max-width:700px){.kv,dialog fieldset{grid-template-columns:minmax(0,1fr)}.h{display:none}.map{grid-template-columns:repeat(8,minmax(0,1fr))}.tools .in[type=search]{width:100%}.tools .r{margin-left:0}.sum a{flex-basis:45%;border-bottom:1px solid var(--line)}td,th{padding-inline:8px}.bar nav a:first-child{padding-left:0}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="logo" href="#genel"><img src="https://codit.com.tr/assets/img/logo.svg" alt="codit"></a>
+  <nav id="nav" aria-label="Ana menü"></nav>
+  <div class="find"><input id="q" type="search" placeholder="Firma, IP, makine veya ticket ara" aria-label="Ara" autocomplete="off"><div class="hits" id="hits" hidden></div></div>
+  <select id="who" aria-label="Taslakta kim olarak bakılacağı"></select>
+</header>
+<main id="main"></main>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<div id="toast" role="status"></div>
+<script>
+// Tasarım taslağı. Bütün firmalar, kişiler, makineler ve IP atamaları uydurmadır.
+const NET={pub:"193.33.164.",prv:"10.0.0."};
+const ham=[
+["Kuzey Lojistik","Derya Aksoy","Bilgi işlem","web-01 4 8,db-01 8 32,yedek-01 2 8 0"],
+["Mavi Klinik","Ece Yalın","İdari işler","randevu-01 4 16,arsiv-01 2 8"],
+["Taş Mimarlık","Can Er","Ortak","dosya-01 4 16"],
+["Ova Gıda","Selin Koç","Bilgi işlem","erp-01 16 64,erp-test 8 32,mail-01 4 16,web-01 2 4"],
+["Pusula Eğitim","Mert Uz","Yazılım","lms-01 8 32,video-01 8 16"],
+["Liman Sigorta","Gökçe Demirel","Bilgi işlem","app-01 8 16,db-01 8 32,web-01 2 4"],
+["Yayla Tekstil","Barış Önal","Muhasebe","muhasebe-01 4 16"],
+["Doruk İnşaat","Pelin Sezer","Bilgi işlem","dosya-01 4 16,rdp-01 8 32"],
+["Çınar Hukuk","Tuna Alkan","Ofis yöneticisi","belge-01 4 8"],
+["Nehir Otelcilik","İrem Kaya","Operasyon","rezervasyon-01 8 32,web-01 4 8,web-02 4 8 0"],
+["Atlas Medya","Kaan Bulut","Teknik","render-01 16 64,depo-01 4 16"],
+["Vadi Tarım","Suna Eren","Yönetim","web-01 2 4"]];
+const ascii=s=>s.toLocaleLowerCase("tr").replace(/[çğıöşü ]/g,c=>({"ç":"c","ğ":"g","ı":"i","ö":"o","ş":"s","ü":"u"," ":""}[c]));
+const IP={pub:{},prv:{}};
+for(const n of["pub","prv"]){IP[n][0]={r:"Ağ adresi"};IP[n][1]={r:"Ağ geçidi"};IP[n][255]={r:"Yayın adresi"}}
+let a=10;
+let C=ham.map(([ad,k,g,v],i)=>{const id=i+1,vm=v.split(",").map(x=>{const[n,c,r,o]=x.split(" ");IP.pub[a]={c:id,vm:n};IP.prv[a+10]={c:id,vm:n};a++;return{n,cpu:+c,ram:+r,on:o!=="0"}});a+=i%3;return{id,ad,vm,b:{unvan:ad+(i%3?" Ltd. Şti.":" A.Ş."),vd:"Örnek",vn:String(id).padStart(10,"0"),tel:"0212 000 00 "+String(id).padStart(2,"0"),adr:"Örnek Mah. "+id+". Sok. No: "+id+", İstanbul",alan:ascii(ad)+".example",durum:"Aktif",bas:"2025-0"+(i%9+1)+"-01",bit:"2027-0"+(i%9+1)+"-01",folder:ad.toLocaleUpperCase("tr").replace(/ /g,"-"),yedek:i%4?"Günlük":"Yok",destek:i%3?"Mesai saatleri":"7/24",not:""},k:[{y:true,ad:k,g,m:ascii(k.split(" ")[0])+"@"+ascii(ad)+".example",t:"0555 000 00 "+String(id).padStart(2,"0")}]}});
+let P=[{id:1,ad:"Yönetici",adm:true},{id:2,ad:"Teknik 1",f:new Set([1,2,3])}];
+const B=[["Firma",[["ad","Firma adı","text",1],["unvan","Ticari unvan"],["vd","Vergi dairesi"],["vn","Vergi numarası"],["tel","Telefon","tel"],["alan","Mail alan adı"],["adr","Adres","full"]]],["Hizmet",[["durum","Durum",["Aktif","Deneme","Askıda","Ayrıldı"]],["destek","Destek",["Mesai saatleri","7/24"]],["bas","Sözleşme başlangıcı","date"],["bit","Sözleşme bitişi","date"],["folder","vCenter folder'ı"],["yedek","Yedekleme",["Yok","Günlük","Haftalık"]],["not","Not (şifre yazmayın)","area"]]]];
+const deg=(c,k)=>k==="ad"?c.ad:(c.b[k]||"");
+const tarih=s=>s?s.split("-").reverse().join("."):"";
+const alan=(c,[k,l,t,z])=>{const v=c?deg(c,k):"";return `<label class="${t==="full"||t==="area"?"full":""}">${l}${z?" *":""}${Array.isArray(t)?`<select class="in" name="${k}">${t.map(o=>`<option ${o===v?"selected":""}>${o}</option>`).join("")}</select>`:t==="area"?`<textarea class="in" name="${k}">${E(v)}</textarea>`:`<input class="in" name="${k}" type="${["date","tel"].includes(t)?t:"text"}" value="${E(v)}" ${z?"required":""}>`}</label>`};
+const kform=k=>`<label>Ad soyad *<input class="in" name="kad" required value="${E(k.ad||"")}"></label><label>Görev<input class="in" name="kg" value="${E(k.g||"")}"></label><label>E-posta *<input class="in" type="email" name="km" required value="${E(k.m||"")}"></label><label>Telefon<input class="in" type="tel" name="kt" value="${E(k.t||"")}"></label><label class="ck full"><input type="checkbox" name="ky" ${k.y?"checked":""}>Şifre ve erişim talebi onaylayabilir</label>`;
+const kisi=f=>({ad:f.get("kad"),g:f.get("kg"),m:f.get("km"),t:f.get("kt"),y:!!f.get("ky")});
+const mform=c=>B.map(([h,a])=>`<fieldset><legend>${h}</legend>${a.map(x=>alan(c,x)).join("")}</fieldset>`).join("")+(c?"":`<fieldset><legend>İlk yetkili kişi</legend>${kform({y:true})}</fieldset>`);
+const mkaydet=(c,f)=>{c.ad=f.get("ad");c.b={};B.flatMap(x=>x[1]).forEach(([k])=>{if(k!=="ad")c.b[k]=f.get(k)})};
+const D={b:"Cevap bekliyor",m:"Müşteride",c:"Çözüldü"};
+let T=[
+[1048,4,"ERP çok yavaş, kullanıcılar bağlanamıyor","b",0,12,[["them","09.41","Merhaba,\n\nSabahtan beri ERP çok yavaş, bazı arkadaşlar hiç bağlanamıyor. Sunucu tarafında bir sorun var mı?"]]],
+[1047,1,"Sunucu şifresini sıfırlar mısınız?","b",0,25,[["them","09.28","Acil, db-01 yönetici şifresini sıfırlayıp bu adrese gönderir misiniz?"]],1],
+[1045,1,"Yeni bir web sunucusu istiyoruz","b",2,63,[["them","Dün 16.10","Kampanya sitesi için 4 işlemci, 8 GB bellekli bir sunucuya ihtiyacımız var."],["us","Dün 16.32","Merhaba Derya Hanım, hazırlıyoruz. İşletim sistemi tercihiniz var mı?","Teknik 1"],["them","08.50","Ubuntu olsun lütfen."],["note","08.58","Boş genel IP kontrol edildi.","Teknik 1"]]],
+[1044,10,"Rezervasyon sitesinin sertifikası bitiyor","b",0,110,[["them","08.05","SSL sertifikamız hafta sonu bitiyor, yeniler misiniz?"]]],
+[1043,2,"Yedekten dosya geri yükleme","m",1,180,[["them","Dün 11.02","Geçen haftaki arşiv klasörünü geri alabilir miyiz?"],["us","Dün 11.40","Merhaba, hangi günün yedeğini istersiniz?","Yönetici"]]],
+[1041,5,"Video sunucusunda disk doluyor","b",2,240,[["them","Dün 09.15","video-01 diskinin yüzde 90'ı dolu görünüyor. Artırabilir miyiz?"]]],
+[1040,8,"Uzak masaüstüne yeni kullanıcı","m",2,300,[["them","Dün 08.40","Yeni başlayan arkadaşımız için kullanıcı açar mısınız?"],["us","Dün 09.05","Ad soyad ve bölüm bilgisini iletir misiniz?","Teknik 1"]]],
+[1036,3,"VPN bağlantısı kopuyor","c",2,2880,[["them","Salı 14.05","VPN gün içinde birkaç kez kopuyor."],["us","Salı 15.20","Ayarı güncelledik, bugün takip edebilir misiniz?","Teknik 1"],["them","Çarşamba 10.00","Sorun kalmadı, teşekkürler."]]],
+[1033,6,"Aylık yedek raporu","c",1,4320,[["them","Pazartesi 10.12","Yedek raporunu paylaşır mısınız?"],["us","Pazartesi 11.00","Raporu ilettik.","Yönetici"]]]
+].map(([no,c,k,s,o,z,m,sahte])=>({no,c,k,s,o,z,m,sahte}));
+let U=P[0],F={tk:"b",net:"pub",v:"liste",st:"dolu",ic:0,iq:"",cq:"",ct:"bl"},sort={},body=()=>{};
+const $=s=>document.querySelector(s),main=$("#main");
+const E=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const lo=s=>String(s).toLocaleLowerCase("tr");
+const cs=()=>C.filter(c=>U.adm||U.f.has(c.id)),cu=id=>C.find(c=>c.id===+id),ts=()=>T.filter(t=>cs().some(c=>c.id===t.c));
+const ipOf=(net,c,vm)=>Object.keys(IP[net]).filter(n=>IP[net][n].c===c&&(!vm||IP[net][n].vm===vm)).map(Number);
+const ago=z=>z<1?"şimdi":z<60?z+" dk önce":z<1440?Math.round(z/60)+" sa önce":Math.round(z/1440)+" gün önce";
+const who=o=>o?E(P.find(p=>p.id===o).ad):'<span class="mut">Kimse</span>';
+const clink=c=>`<a href="#musteri/${c.id}">${E(c.ad)}</a>`;
+const topla=(c,k)=>c.vm.reduce((x,v)=>x+v[k],0);
+function tbl(id,cols,rows,none){
+  const s=sort[id];if(s){const f=cols[s.i].v;rows=[...rows].sort((x,y)=>{const p=f(x),q=f(y);return s.d*(typeof p==="number"?p-q:String(p).localeCompare(String(q),"tr"))})}
+  return `<table><thead><tr>${cols.map((c,i)=>`<th class="${c.k||""}" ${s&&s.i===i?`aria-sort="${s.d>0?"ascending":"descending"}"`:""}>${c.v?`<button data-sort="${id}:${i}">${c.h}${s&&s.i===i?(s.d>0?" ↑":" ↓"):""}</button>`:c.h}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td class="${c.k||""}">${c.c(r)}</td>`).join("")}</tr>`).join("")||`<tr><td class="none" colspan="${cols.length}">${none}</td></tr>`}</tbody></table>`;
+}
+const tcols=()=>[
+ {h:"No",k:"h",v:t=>t.no,c:t=>t.no},
+ {h:"Konu",v:t=>t.k,c:t=>`<a href="#ticket/${t.no}">${E(t.k)}</a>`},
+ {h:"Müşteri",v:t=>cu(t.c).ad,c:t=>E(cu(t.c).ad)},
+ {h:"Durum",v:t=>D[t.s],c:t=>`<span class="s-${t.s}">${D[t.s]}</span>`},
+ {h:"Üstlenen",k:"h",v:t=>t.o,c:t=>who(t.o)},
+ {h:"Son mesaj",k:"h num",v:t=>t.z,c:t=>ago(t.z)}];
+const ccols=()=>[
+ {h:"Müşteri",v:c=>c.ad,c:clink},{h:"Yetkili",k:"h",v:c=>c.k[0].ad,c:c=>E(c.k[0].ad)},
+ {h:"Makine",k:"num",v:c=>c.vm.length,c:c=>c.vm.length},{h:"CPU",k:"num h",v:c=>topla(c,"cpu"),c:c=>topla(c,"cpu")},
+ {h:"Bellek",k:"num h",v:c=>topla(c,"ram"),c:c=>topla(c,"ram")+" GB"},{h:"Genel IP",k:"num",v:c=>ipOf("pub",c.id).length,c:c=>ipOf("pub",c.id).length},
+ {h:"Açık ticket",k:"num",v:c=>T.filter(t=>t.c===c.id&&t.s!=="c").length,c:c=>T.filter(t=>t.c===c.id&&t.s!=="c").length||"–"}];
+const doluSay=n=>Object.values(IP[n]).filter(x=>x.c).length;
+const S={
+genel(){
+  const b=ts().filter(t=>t.s==="b"),l=cs();
+  main.innerHTML=`<div class="head"><h1>Genel bakış</h1></div><div class="sum"><a href="#ticketlar"><strong>${b.length}</strong>Cevap bekleyen ticket</a><a href="#musteriler"><strong>${l.length}</strong>Müşteri</a><a href="#musteriler"><strong>${l.reduce((x,c)=>x+c.vm.length,0)}</strong>Makine</a><a href="#ip"><strong>${253-doluSay("pub")}</strong>Boş genel IP</a></div><div id="body"></div>`;
+  body=()=>$("#body").innerHTML=`<section class="blk"><div class="sec"><h2>Cevap bekleyenler</h2><a href="#ticketlar">Bütün ticketlar</a></div>${tbl("g1",tcols().filter(c=>c.h!=="Durum"),b,"Cevap bekleyen ticket yok.")}</section><section class="blk"><div class="sec"><h2>Müşteriler</h2><a href="#musteriler">Müşteri listesi</a></div>${tbl("g2",ccols(),l,"Atanan müşteri yok.")}</section>`;body()},
+ticketlar(){
+  main.innerHTML=`<div class="head"><h1>Ticketlar</h1></div><div id="body"></div>`;
+  body=()=>{const l=ts(),n=k=>l.filter(t=>k==="h"||t.s===k);$("#body").innerHTML=`<div class="tabs">${[["b","Cevap bekleyen"],["m","Müşteride"],["c","Çözülen"],["h","Hepsi"]].map(([k,x])=>`<button data-set="tk:${k}" aria-pressed="${F.tk===k}">${x} (${n(k).length})</button>`).join("")}</div>${tbl("t",tcols(),n(F.tk),"Bu listede ticket yok.")}`};body()},
+ticket(no){
+  const t=ts().find(x=>x.no===+no);if(!t)return yok();const c=cu(t.c),k=c.k[0];
+  main.innerHTML=`<p class="crumb"><a href="#ticketlar">Ticketlar</a></p><div class="head"><h1>${E(t.k)}</h1><span class="mut">No ${t.no}</span></div><div class="tk"><div>
+  ${t.sahte?`<div class="alert" role="alert"><b>Gönderen doğrulanamadı.</b> Şifre vermeden önce ${E(k.ad)} kişisini ${E(k.t)} numarasından arayın.</div>`:""}
+  ${t.m.map(([y,z,m,b])=>`<article class="mail ${y==="note"?"n":""}"><div class="by"><b>${E(y==="them"?k.ad:b)}${y==="note"?" (not, müşteri görmez)":""}</b><span class="mut">${z}</span></div><p>${E(m)}</p></article>`).join("")}
+  <div class="rep"><textarea id="txt" aria-label="Cevap" placeholder="Cevap yaz"></textarea><div><span class="mut">Alıcı: ${E(k.m)}</span><button class="btn" data-send="note">Not olarak ekle</button><button class="btn p" data-send="us">Cevabı gönder</button></div></div></div>
+  <aside class="info"><label>Durum<select class="in" data-t="s">${Object.entries(D).map(([x,y])=>`<option value="${x}" ${t.s===x?"selected":""}>${y}</option>`).join("")}</select></label><label>Üstlenen<select class="in" data-t="o"><option value="0">Kimse</option>${P.map(p=>`<option value="${p.id}" ${t.o===p.id?"selected":""}>${E(p.ad)}</option>`).join("")}</select></label>
+  <h2>${clink(c)}</h2><p>${E(k.ad)}, ${E(k.g)}</p><p class="mut">${E(k.t||"")}</p><h2>Makineler</h2>${c.vm.map(v=>`<div class="m"><span>${E(v.n)}</span><span class="mut">${v.on?ipOf("pub",c.id,v.n).map(n=>NET.pub+n)[0]||"IP yok":"Kapalı"}</span></div>`).join("")||'<p class="mut">Makine yok.</p>'}</aside></div>`;
+  body=()=>S.ticket(no)},
+musteriler(){
+  main.innerHTML=`<div class="head"><h1>Müşteriler</h1>${U.adm?'<button class="btn p" data-do="musteri">Müşteri ekle</button>':""}</div><div class="tools"><input class="in" type="search" data-f="cq" placeholder="Firma veya yetkili ara" aria-label="Müşteri ara" value="${E(F.cq)}"></div><div id="body"></div>`;
+  body=()=>$("#body").innerHTML=tbl("c",ccols(),cs().filter(c=>lo(c.ad+" "+c.k[0].ad).includes(lo(F.cq))),"Eşleşen müşteri yok.");body()},
+musteri(id){
+  const c=cs().find(x=>x.id===+id);if(!c)return yok();
+  main.innerHTML=`<p class="crumb"><a href="#musteriler">Müşteriler</a></p><div class="head"><h1>${E(c.ad)}</h1>${U.adm?`<button class="btn" data-mduz="${c.id}">Bilgileri düzenle</button>`:""}</div><div id="body"></div>`;
+  body=()=>{const ips=["pub","prv"].flatMap(n=>ipOf(n,c.id).map(i=>({n,i,vm:IP[n][i].vm}))),tk=T.filter(t=>t.c===c.id);
+  const g={mk:()=>tbl("m1",[{h:"Makine",v:v=>v.n,c:v=>E(v.n)},{h:"Durum",v:v=>v.on?1:0,c:v=>v.on?"Çalışıyor":'<span class="mut">Kapalı</span>'},{h:"CPU",k:"num",v:v=>v.cpu,c:v=>v.cpu},{h:"Bellek",k:"num",v:v=>v.ram,c:v=>v.ram+" GB"},{h:"Genel IP",c:v=>ipOf("pub",c.id,v.n).map(n=>NET.pub+n).join("<br>")||"–"},{h:"İç IP",k:"h",c:v=>ipOf("prv",c.id,v.n).map(n=>NET.prv+n).join("<br>")||"–"}],c.vm,"Bu müşterinin makinesi yok.")+'<p class="mut" style="margin-top:9px">vCenter\'dan 6 dk önce okundu.</p>',
+  ip:()=>tbl("m2",[{h:"IP adresi",v:x=>(x.n==="pub"?1000:0)+x.i,c:x=>NET[x.n]+x.i},{h:"Tür",v:x=>x.n,c:x=>x.n==="pub"?"Genel":"İç"},{h:"Makine",v:x=>x.vm,c:x=>E(x.vm||"–")}],ips,"Atanmış IP yok."),
+  bl:()=>`<div class="kv">${B.map(([h,a])=>`<section><h2>${h}</h2><dl>${a.filter(x=>x[0]!=="ad"&&(U.adm||x[0]!=="vn")).map(([k,l,t])=>`<div><dt>${l.replace(" (şifre yazmayın)","")}</dt><dd>${E(t==="date"?tarih(deg(c,k)):deg(c,k))||"–"}</dd></div>`).join("")}</dl></section>`).join("")}</div>`,
+  ki:()=>(U.adm?`<div class="tools"><button class="btn" data-kekle="${c.id}">Yetkili ekle</button></div>`:"")+tbl("m3",[{h:"Ad",c:k=>E(k.ad)},{h:"Görev",c:k=>E(k.g||"–")},{h:"E-posta",c:k=>E(k.m)},{h:"Telefon",k:"h",c:k=>E(k.t||"–")},{h:"Şifre ve erişim onayı",k:"h",c:k=>k.y?"Verebilir":'<span class="mut">Veremez</span>'},...(U.adm?[{h:"",k:"num",c:k=>`<button class="lk" data-kduz="${c.id}:${c.k.indexOf(k)}">Düzenle</button>`}]:[])],c.k,""),
+  tk:()=>tbl("m4",tcols().filter(x=>x.h!=="Müşteri"),tk,"Ticket yok.")};
+  $("#body").innerHTML=`<div class="tabs">${[["bl","Bilgiler"],["mk","Makineler",c.vm.length],["ip","IP adresleri",ips.length],["ki","Yetkililer",c.k.length],["tk","Ticketlar",tk.length]].map(([k,x,n])=>`<button data-set="ct:${k}" aria-pressed="${F.ct===k}">${x}${n===undefined?"":` (${n})`}</button>`).join("")}</div>${g[F.ct]()}`};body()},
+ip(){
+  main.innerHTML=`<div class="head"><h1>IP adresleri</h1><button class="btn" data-do="excel">Excel'e aktar</button>${U.adm?'<button class="btn p" data-do="bosver">Sıradaki boş IP\'yi ata</button>':""}</div><div id="tabs"></div><div class="tools"><input class="in" type="search" data-f="iq" placeholder="IP, müşteri veya makine ara" aria-label="IP ara" value="${E(F.iq)}"><select class="in" data-f="ic" aria-label="Müşteri"><option value="0">Bütün müşteriler</option>${cs().map(c=>`<option value="${c.id}" ${+F.ic===c.id?"selected":""}>${E(c.ad)}</option>`).join("")}</select><select class="in" data-f="st" aria-label="Durum">${[["hepsi","Bütün durumlar"],["dolu","Dolu"],["bos","Boş"],["ayri","Ayrılmış"]].map(([k,x])=>`<option value="${k}" ${F.st===k?"selected":""}>${x}</option>`).join("")}</select><div class="r"><div class="sw" id="sw"></div></div></div><div id="body"></div>`;
+  body=()=>{$("#tabs").innerHTML=`<div class="tabs">${["pub","prv"].map(n=>`<button data-set="net:${n}" aria-pressed="${F.net===n}">${n==="pub"?"Genel":"İç"}: ${NET[n]}0/24 (${doluSay(n)} dolu, ${253-doluSay(n)} boş)</button>`).join("")}</div>`;
+  $("#sw").innerHTML=[["liste","Liste"],["harita","Harita"]].map(([k,x])=>`<button data-set="v:${k}" aria-pressed="${F.v===k}">${x}</button>`).join("");
+  const r=iprows();$("#body").innerHTML=F.v==="harita"?`<div class="map">${ipall().map(x=>`<button class="${x.d==="dolu"?"d":x.d==="ayri"?"a":""} ${r.some(y=>y.i===x.i)?"":"off"}" data-ip="${x.i}" title="${E(x.ad)}" aria-label="${NET[F.net]}${x.i}, ${E(x.ad)}">${x.i}</button>`).join("")}</div><div class="leg"><span><i class="d"></i>Dolu</span><span><i></i>Boş</span><span><i class="a"></i>Ayrılmış</span></div>`
+  :tbl("ip",[{h:"IP adresi",v:x=>x.i,c:x=>NET[F.net]+x.i},{h:"Durum",v:x=>x.d,c:x=>({dolu:"Dolu",bos:'<span class="mut">Boş</span>',ayri:'<span class="mut">Ayrılmış</span>'}[x.d])},{h:"Müşteri",v:x=>x.ad,c:x=>x.c?clink(x.c):x.d==="bos"?"–":E(x.ad)},{h:"Makine",k:"h",v:x=>x.vm||"",c:x=>E(x.vm||"–")},...(U.adm?[{h:"",k:"num",c:x=>x.d==="ayri"?"":`<button class="lk" data-ip="${x.i}">${x.d==="bos"?"Ata":"Düzenle"}</button>`}]:[])],r,"Bu filtreye uyan adres yok.")};body()},
+ekip(){
+  if(!U.adm)return yok();
+  main.innerHTML=`<div class="head"><h1>Ekip</h1><button class="btn p" data-do="kisi">Kişi ekle</button></div><div id="body"></div>`;
+  body=()=>$("#body").innerHTML=tbl("e",[{h:"Ad",c:p=>E(p.ad)},{h:"Yetki",c:p=>p.adm?"Yönetici":"Teknik"},{h:"Gördüğü müşteriler",c:p=>p.adm?"Hepsi":C.filter(c=>p.f.has(c.id)).map(c=>E(c.ad)).join(", ")||'<span class="mut">Atanmadı</span>'},{h:"",k:"num",c:p=>p.adm?"":`<button class="lk" data-kisi="${p.id}">Müşteri ata</button>`}],P,"");body()}
+};
+function yok(){main.innerHTML='<p class="none">Kayıt bulunamadı ya da görme yetkiniz yok.</p>';body=()=>{}}
+function ipall(){return Array.from({length:256},(_,i)=>{const x=IP[F.net][i];if(!x)return{i,d:"bos",ad:"Boş"};if(x.r)return{i,d:"ayri",ad:x.r};const c=cs().find(c=>c.id===x.c);return{i,d:"dolu",c,ad:c?c.ad:"Başka müşteri",vm:c&&x.vm}})}
+function iprows(){const q=lo(F.iq.trim());return ipall().filter(x=>(F.st==="hepsi"||x.d===F.st)&&(!+F.ic||(x.c&&x.c.id===+F.ic))&&(!q||lo(NET[F.net]+x.i+" "+x.ad+" "+(x.vm||"")).includes(q)))}
+function route(){const[p,x]=(location.hash.slice(1)||"genel").split("/");if(p==="musteri"&&route.son!==x)F.ct="bl";route.son=x;
+  const n=ts().filter(t=>t.s==="b").length,ust={ticket:"ticketlar",musteri:"musteriler"}[p]||p;
+  $("#nav").innerHTML=[["genel","Genel bakış"],["ticketlar","Ticketlar"],["musteriler","Müşteriler"],["ip","IP adresleri"],...(U.adm?[["ekip","Ekip"]]:[])].map(([k,l])=>`<a href="#${k}" ${ust===k?'aria-current="page"':""}>${l}${k==="ticketlar"&&n?` <b>${n}</b>`:""}</a>`).join("");
+  $("#who").innerHTML=P.map(q=>`<option value="${q.id}" ${q===U?"selected":""}>${E(q.ad)}</option>`).join("");
+  (S[p]||yok)(x)}
+let tm;const say=m=>{const t=$("#toast");t.textContent=m;t.className="on";clearTimeout(tm);tm=setTimeout(()=>t.className="",2400)};
+function ask(title,html,ok,save,extra="",w=""){const d=$("#dlg");d.className=w;d.innerHTML=`<form method="dialog"><h2 id="dt">${title}</h2>${html}<footer>${extra}<button class="btn" type="button" data-kapat>Vazgeç</button><button class="btn p">${ok}</button></footer></form>`;d.querySelector("form").onsubmit=e=>{save(new FormData(e.target));route()};d.showModal()}
+function ipdlg(i){const x=IP[F.net][i];if(x&&x.r)return say(x.r+", atanamaz");if(!U.adm)return say(x?(cs().some(c=>c.id===x.c)?cu(x.c).ad:"Başka müşteride"):"Boş");
+  const net=F.net,sel=x?x.c:+F.ic||C[0].id,mk=id=>cu(id).vm.map(v=>`<option ${x&&x.vm===v.n?"selected":""}>${E(v.n)}</option>`).join("")+`<option value="" ${x&&!x.vm?"selected":""}>Makine seçme</option>`;
+  ask(NET[net]+i,`<label>Müşteri<select class="in" name="c">${C.map(c=>`<option value="${c.id}" ${c.id===sel?"selected":""}>${E(c.ad)}</option>`).join("")}</select></label><label>Makine<select class="in" name="vm">${mk(sel)}</select></label>`,x?"Kaydet":"Ata",f=>{IP[net][i]={c:+f.get("c"),vm:f.get("vm")};say(NET[net]+i+" kaydedildi")},x?`<button class="btn" type="button" data-bosalt="${i}" style="margin-right:auto;color:var(--red)">Boşa çıkar</button>`:"");
+  $("#dlg [name=c]").onchange=e=>$("#dlg [name=vm]").innerHTML=mk(e.target.value)}
+const kutu=s=>`<div class="list">${C.map(c=>`<label class="ck"><input type="checkbox" name="f" value="${c.id}" ${s.has(c.id)?"checked":""}>${E(c.ad)}</label>`).join("")}</div>`;
+document.addEventListener("click",e=>{
+  if(!e.target.closest(".find"))$("#hits").hidden=true;
+  const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(d.sort){const[i,n]=d.sort.split(":"),s=sort[i];sort[i]={i:+n,d:s&&s.i===+n?-s.d:1};body();$(`[data-sort="${d.sort}"]`).focus()}
+  else if(d.set){const[k,v]=d.set.split(":");F[k]=v;body();$(`[data-set="${d.set}"]`).focus()}
+  else if(d.send){const v=$("#txt").value.trim();if(!v){say("Önce metni yazın");$("#txt").focus();return}const t=T.find(x=>x.no===+location.hash.split("/")[1]);t.m.push([d.send,"Şimdi",v,U.ad]);if(d.send==="us"){t.s="m";t.z=0;t.o=t.o||U.id}say(d.send==="us"?"Cevap gönderildi (taslak, mail gitmedi)":"Not eklendi");route()}
+  else if(d.ip)ipdlg(+d.ip);
+  else if("kapat" in d)$("#dlg").close();
+  else if(d.bosalt){delete IP[F.net][d.bosalt];$("#dlg").close();say(NET[F.net]+d.bosalt+" boşa çıkarıldı");body()}
+  else if(d.kisi){const p=P.find(p=>p.id===+d.kisi);ask(E(p.ad)+" hangi müşterileri görsün?",kutu(p.f),"Kaydet",f=>{p.f=new Set(f.getAll("f").map(Number));say("Kaydedildi")})}
+  else if(d.do==="kisi")ask("Kişi ekle",`<label>Ad<input class="in" name="ad" required></label>Göreceği müşteriler${kutu(new Set)}`,"Ekle",f=>{P.push({id:P.length+1,ad:f.get("ad"),f:new Set(f.getAll("f").map(Number))});say("Kişi eklendi")});
+  else if(d.do==="musteri")ask("Müşteri ekle",mform(),"Ekle",f=>{const c={id:C.length+1,vm:[],k:[kisi(f)]};mkaydet(c,f);C.push(c);say("Müşteri eklendi");location.hash="musteri/"+c.id},"","w");
+  else if(d.mduz){const c=cu(d.mduz);ask("Bilgileri düzenle",mform(c),"Kaydet",f=>{mkaydet(c,f);F.ct="bl";say("Kaydedildi")},"","w")}
+  else if(d.kekle){const c=cu(d.kekle);ask("Yetkili ekle",`<fieldset>${kform({})}</fieldset>`,"Ekle",f=>{c.k.push(kisi(f));say("Yetkili eklendi")},"","w")}
+  else if(d.kduz){const[i,j]=d.kduz.split(":"),c=cu(i);ask("Yetkiliyi düzenle",`<fieldset>${kform(c.k[j])}</fieldset>`,"Kaydet",f=>{c.k[j]=kisi(f);say("Kaydedildi")},"","w")}
+  else if(d.do==="bosver"){let i=2;while(IP[F.net][i])i++;i<255?ipdlg(i):say("Bu ağda boş adres kalmadı")}
+  else if(d.do==="excel"){const s=x=>'"'+String(x).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"',t="\uFEFFIP;Durum;Müşteri;Makine\r\n"+iprows().map(x=>[NET[F.net]+x.i,{dolu:"Dolu",bos:"Boş",ayri:"Ayrılmış"}[x.d],x.d==="bos"?"":x.ad,x.vm||""].map(s).join(";")).join("\r\n"),l=document.createElement("a");l.href=URL.createObjectURL(new Blob([t],{type:"text/csv"}));l.download="ip-listesi.csv";l.click();say("Liste indirildi")}
+});
+document.addEventListener("input",e=>{const f=e.target.dataset.f;if(f){F[f]=e.target.value;body()}
+  if(e.target.id==="q"){const q=lo(e.target.value.trim()),h=[];if(q){
+    for(const n of["pub","prv"])for(const i of Object.keys(IP[n])){const x=IP[n][i],c=x.c&&cs().find(c=>c.id===x.c);if(c&&(NET[n]+i).includes(q))h.push([`musteri/${c.id}`,NET[n]+i,c.ad])}
+    cs().forEach(c=>{if(lo(c.ad).includes(q))h.unshift([`musteri/${c.id}`,c.ad,"Müşteri"]);c.vm.forEach(v=>{if(lo(v.n).includes(q))h.push([`musteri/${c.id}`,v.n,c.ad])})});
+    ts().forEach(t=>{if(lo(t.no+" "+t.k).includes(q))h.push([`ticket/${t.no}`,t.k,"Ticket "+t.no])})}
+    $("#hits").hidden=!q;$("#hits").innerHTML=h.slice(0,8).map(([u,x,y])=>`<a href="#${u}"><span>${E(x)}</span><span class="mut">${E(y)}</span></a>`).join("")||'<p class="mut">Sonuç yok.</p>'}});
+document.addEventListener("change",e=>{const d=e.target.dataset.t;if(d){const t=T.find(x=>x.no===+location.hash.split("/")[1]);t[d]=d==="o"?+e.target.value:e.target.value;const v=$("#txt").value;route();$("#txt").value=v;say("Kaydedildi")}
+  if(e.target.id==="who"){U=P.find(p=>p.id===+e.target.value);F.ic=0;route()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#hits").hidden=true;if(e.key==="Enter"&&e.target.id==="q"){const a=$("#hits a");if(a)a.click()}});
+addEventListener("hashchange",()=>{$("#hits").hidden=true;$("#q").value="";scrollTo(0,0);route()});
+route();
+</script>
+</body>
+</html>

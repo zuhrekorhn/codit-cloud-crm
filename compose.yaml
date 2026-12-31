@@ -1,0 +1,27 @@
+# Geliştirme için PostgreSQL. 5433 kullanılıyor, çünkü 5432'yi başka projeler kullanabiliyor.
+name: codit-cloud-crm
+services:
+  postgres:
+    image: postgres:18.7
+    environment:
+      POSTGRES_USER: crm
+      POSTGRES_DB: crm
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?.env dosyasında POSTGRES_PASSWORD yok}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - postgres:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U crm"]
+      interval: 2s
+      timeout: 5s
+      retries: 20
+  # Sahte vCenter (vcsim). Kapanınca içi sıfırlanır, tests/vcsim.py uydurma firmalarla doldurur.
+  vcsim:
+    image: vmware/vcsim:v0.56.2@sha256:fd9c76af1d8188fb9b1aadd71ca3c5e6598d42cad3e8bbe76e21e9b88523431d
+    profiles: [vcenter] # yalnızca adıyla çağrılınca başlar
+    command: ["-l", "0.0.0.0:8989", "-api-version", "8.0.3.0", "-standalone-host", "0", "-vm", "8"]
+    ports:
+      - "127.0.0.1:8989:8989"
+volumes:
+  postgres:
